@@ -17,6 +17,7 @@ create table if not exists vacancies (
   is_demo boolean not null default false,
   created_at timestamptz not null default now()
 );
+alter table vacancies add column if not exists source_url text;
 create unique index if not exists vacancies_shared_hash on vacancies (hash) where owner is null;
 create unique index if not exists vacancies_owner_hash on vacancies (owner, hash) where owner is not null;
 create table if not exists vacancy_skills (

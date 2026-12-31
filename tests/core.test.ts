@@ -4,8 +4,8 @@ import demo from '@/data/vacancies.demo.json';
 import { SKILL_IDS, SKILLS, TASKS, taskFor } from '@/lib/content';
 import { askJson } from '@/lib/llm';
 import { checkReview } from '@/lib/review';
-import { buildPlan, canClose } from '@/lib/rules';
-import { findByKeywords, textHash, verifyQuotes } from '@/lib/text';
+import { buildPlan, canClose, groupVacancies } from '@/lib/rules';
+import { findByKeywords, splitSource, textHash, verifyQuotes } from '@/lib/text';
 
 const BASE = ['scenarios', 'prototypes', 'components', 'visual'];
 const shared = demo.vacancies.map((v) => ({ own: false, skills: v.skills.map((s) => s.id) }));
@@ -38,6 +38,15 @@ describe('следующий шаг', () => {
   });
 });
 
+describe('объяснение карты', () => {
+  it('группы на вкладке сходятся с числами на карте', () => {
+    const p = buildPlan(SKILLS, BASE, shared), g = groupVacancies(shared, BASE, p.next);
+    expect(g.ready.length).toBe(p.covered);
+    expect(g.afterNext.length).toBe(view(p, p.next!).gain);
+    expect(g.ready.length + g.afterNext.length + g.later.length).toBe(p.total);
+  });
+});
+
 describe('закрытие навыка', () => {
   const c = taskFor('metrics')!.criteria;
   it('нужны все обязательные критерии и 80% от всех', () => {
@@ -62,6 +71,10 @@ describe('разбор текста', () => {
   });
   it('этап отбора «интервью с командой» не считается навыком', () => {
     expect(findByKeywords('Процесс: созвон, интервью с командой, оффер', SKILLS)).toEqual([]);
+  });
+  it('отделяет ссылку в первой строке и не трогает остальное', () => {
+    expect(splitSource('https://site.ru/job/1\nДизайнер')).toEqual({ url: 'https://site.ru/job/1', text: 'Дизайнер' });
+    expect(splitSource('javascript:alert(1)\nДизайнер').url).toBeNull();
   });
   it('одна вакансия с другими пробелами и кавычками даёт тот же хеш', () => {
     expect(textHash('Дизайнер в «Банк»\n Москва')).toBe(textHash('дизайнер в "Банк" Москва'));

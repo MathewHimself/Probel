@@ -113,7 +113,7 @@ export function SkillMap({ plan, skills, demoUser }: Props) {
       </div>
 
       <header>
-        <Top><button type="button" className="btn line" onClick={() => setAdding(true)}>Добавить вакансию</button></Top>
+        <Top><button type="button" className="btn line" onClick={() => setAdding(true)}>Добавить<span className="wide">&nbsp;вакансию</span></button></Top>
         <h1>{left ? <>{done} {plural(done, 'навык пройден', 'навыка пройдено', 'навыков пройдено')},<br />до middle ещё {left}</> : <>Все навыки пройдены,<br />пора откликаться</>}</h1>
         {(plan.demoData || demoUser) && <p className="small soft">{demoUser ? 'Это пример профиля. ' : 'Вакансии для примера'}{demoUser && <Link href="/start">Начать со своими кейсами</Link>}</p>}
       </header>
@@ -140,14 +140,20 @@ function Card({ skill: s, plan, names, toNext }: { skill: MapSkill | null; plan:
     return (
       <section className={`card${isNext ? ' go' : ''}`} aria-label={s.name} aria-live="polite">
         <div><h2>{s.task.title}</h2><p>{isNext ? '' : `${s.name}. `}Задание на {hours(s.task.hours)}. {gain}</p></div>
-        <Link className={`btn${isNext ? ' black' : ''}`} href={`/task/${s.id}`}>Взять задание</Link>
+        <div className="row">
+          <Link className={`btn${isNext ? ' black' : ''}`} href={`/task/${s.id}`}>Взять задание</Link>
+          {s.wanted > 0 && <Link className="why" href={`/vacancies?skill=${s.id}`}>Почему он?</Link>}
+        </div>
       </section>
     );
   }
   return (
     <section className="card" aria-label={s.name} aria-live="polite">
       <div><h2>{s.name}</h2><p>{s.state === 'closed' ? s.evidence || 'Ты отметил, что умеешь это.' : `Сначала пройди ${names(s.blockedBy)}.`}</p></div>
-      {plan.next && <button type="button" className="btn line" onClick={toNext}>К следующему шагу</button>}
+      <div className="row">
+        {plan.next && <button type="button" className="btn line" onClick={toNext}>К следующему шагу</button>}
+        {s.wanted > 0 && <Link className="why" href={`/vacancies?skill=${s.id}`}>Где просят</Link>}
+      </div>
     </section>
   );
 }

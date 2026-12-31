@@ -77,6 +77,25 @@ dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
 dialog::backdrop { background: rgba(0, 0, 0, .72); }
 dialog form, dialog .out { display: grid; gap: 16px; }
 
+.why { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font-size: 15px; text-underline-offset: 4px; }
+
+/* Вакансии */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 22px; background: #1c1c1c; font-size: 14px; text-decoration: none; }
+.chip:hover { background: #292929; }
+.chip.on { background: #e9e9e9; color: #0a0a0a; }
+.chip span { opacity: .75; }
+.vac { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto; gap: 8px 32px; align-items: start; }
+.vac h3 { font-size: 16px; line-height: 1.35; font-weight: 400; }
+.vac .needs { list-style: none; display: grid; gap: 8px; }
+.vac .needs li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.4; }
+.vac .needs p { font-size: 14px; color: var(--soft); }
+.dot { width: 10px; height: 10px; margin: 6px 0 0 4px; border-radius: 50%; background: #e9e9e9; }
+.dot.miss { background: none; border: 1.5px solid #a3a3a3; }
+.dot.next { background: var(--go); }
+.group > h2 { margin-bottom: 6px; }
+.group > p { margin-bottom: 18px; }
+
 /* Внутренние страницы */
 .page { max-width: 1240px; margin: 0 auto; padding: 28px 40px 80px; }
 .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 80px; margin-top: 56px; align-items: start; }
@@ -114,9 +133,11 @@ dialog form, dialog .out { display: grid; gap: 16px; }
   .two { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
   .map header { padding: 14px 16px 28px; background: linear-gradient(var(--bg) 78%, transparent); }
   .map h1 { margin-top: 10px; font-size: 28px; }
-  .top { gap: 0 14px; }
+  .top { gap: 0 12px; }
   .top a, .top .btn { font-size: 14px; }
   .top .btn { padding: 0 12px; }
+  .top .wide { display: none; }
+  .vac { grid-template-columns: minmax(0, 1fr); }
   .map .top { flex-wrap: nowrap; white-space: nowrap; }
   .card { left: 16px; right: 16px; bottom: 16px; width: auto; gap: 14px; padding: 20px; }
   .map .fit { bottom: auto; top: 172px; left: 6px; }

@@ -48,3 +48,18 @@ export async function loadSubmission(userId: string, where: { id: string } | { s
   ]);
   return { ...row, created_at: new Date(row.created_at).toISOString(), images: images.map((i) => Number(i.id)), results };
 }
+
+export type VacancyView = {
+  id: string; title: string; company: string; own: boolean; is_demo: boolean; other: string[]; source_url: string | null;
+  created_at: Date; skills: string[]; quotes: Record<string, string>;
+};
+
+/** Та же выборка, по которой строится карта, но с цитатами. Свои вакансии идут первыми. */
+export const loadVacancies = (userId: string) =>
+  q<VacancyView>(
+    `select v.id, v.title, v.company, v.owner is not null own, v.is_demo, v.other, v.source_url, v.created_at,
+       array_agg(s.skill_id) skills, json_object_agg(s.skill_id, s.quote) quotes
+     from vacancies v join vacancy_skills s on s.vacancy_id = v.id
+     where v.owner is null or v.owner = $1 group by v.id order by own desc, v.created_at desc, v.id`,
+    [userId],
+  );

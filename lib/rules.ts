@@ -49,3 +49,14 @@ export function canClose(criteria: Criterion[], metIds: Iterable<string>): boole
   const done = criteria.filter((c) => met.has(c.id)).length;
   return criteria.every((c) => !c.required || met.has(c.id)) && done / criteria.length >= CLOSE_SHARE;
 }
+
+/** Те же правила, что и у карты, но списком: какие вакансии уже подходят, какие добавит следующий шаг, каким нужно больше. */
+export function groupVacancies<T extends { skills: string[] }>(vacancies: T[], closedIds: Iterable<string>, next: string | null) {
+  const closed = new Set(closedIds);
+  const out: { ready: T[]; afterNext: T[]; later: T[] } = { ready: [], afterNext: [], later: [] };
+  for (const v of vacancies) {
+    const missing = v.skills.filter((s) => !closed.has(s));
+    (!missing.length ? out.ready : missing.length === 1 && missing[0] === next ? out.afterNext : out.later).push(v);
+  }
+  return out;
+}

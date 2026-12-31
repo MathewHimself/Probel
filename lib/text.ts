@@ -30,3 +30,9 @@ export function findByKeywords(source: string, skills: Skill[]): FoundSkill[] {
     return line ? [{ id: s.id, quote: line.slice(0, 160) }] : [];
   });
 }
+
+/** Если первая строка это ссылка на вакансию, отделяем её от текста. */
+export function splitSource(raw: string): { url: string | null; text: string } {
+  const m = raw.trim().match(/^(https?:\/\/\S{4,500})\s*\n([\s\S]*)$/i);
+  return m ? { url: m[1], text: m[2].trim() } : { url: null, text: raw.trim() };
+}
