@@ -97,7 +97,9 @@ dialog form, dialog .out { display: grid; gap: 16px; }
 .group > p { margin-bottom: 18px; }
 
 /* Внутренние страницы */
-.page { max-width: 1240px; margin: 0 auto; padding: 28px 40px 80px; }
+/* Меню и текст начинаются там же, где на карте, чтобы при переходах ничего не прыгало. */
+.page { padding: 28px 40px 80px; }
+.page > :not(.top) { max-width: 1240px; }
 .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 80px; margin-top: 56px; align-items: start; }
 .stack { display: grid; gap: 20px; }
 .stack.wide { gap: 32px; }
