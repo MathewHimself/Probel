@@ -1,0 +1,153 @@
+[
+  {
+    "id": "scenarios",
+    "name": "Сценарии",
+    "requires": [],
+    "keywords": [
+      "сценари",
+      "user ?flow",
+      "юзер.?флоу",
+      "\\bcjm\\b",
+      "карт[а-яё]* экран",
+      "пользовательск[а-яё]* пут"
+    ]
+  },
+  {
+    "id": "prototypes",
+    "name": "Прототипы",
+    "requires": [
+      "scenarios"
+    ],
+    "keywords": [
+      "прототип"
+    ]
+  },
+  {
+    "id": "components",
+    "name": "Компоненты",
+    "requires": [],
+    "keywords": [
+      "компонент",
+      "авто.?лейаут",
+      "auto.?layout"
+    ]
+  },
+  {
+    "id": "visual",
+    "name": "Визуальная база",
+    "requires": [],
+    "keywords": [
+      "сетк[аоиу]",
+      "типографик",
+      "композици",
+      "визуальн[а-яё]* част"
+    ]
+  },
+  {
+    "id": "metrics",
+    "name": "Метрики продукта",
+    "requires": [
+      "prototypes"
+    ],
+    "keywords": [
+      "метрик",
+      "воронк",
+      "конверси",
+      "retention",
+      "удержани"
+    ]
+  },
+  {
+    "id": "design-system",
+    "name": "Дизайн-система",
+    "requires": [
+      "components"
+    ],
+    "keywords": [
+      "дизайн.?систем",
+      "design.?system",
+      "токен",
+      "ui.?kit"
+    ]
+  },
+  {
+    "id": "handoff",
+    "name": "Передача в код",
+    "requires": [
+      "design-system"
+    ],
+    "keywords": [
+      "в[её]рстк",
+      "спецификаци",
+      "hand.?off",
+      "переда[а-яё]* (макет[а-яё]* )?в разработк",
+      "дизайн.?ревью"
+    ]
+  },
+  {
+    "id": "interviews",
+    "name": "Интервью",
+    "requires": [
+      "scenarios"
+    ],
+    "keywords": [
+      "интервью с пользовател",
+      "(глубинн|проблемн|пользовательск)[а-яё]* интервью",
+      "юзабилити",
+      "cust.?dev",
+      "кастдев"
+    ]
+  },
+  {
+    "id": "insights",
+    "name": "Инсайты",
+    "requires": [
+      "interviews"
+    ],
+    "keywords": [
+      "инсайт",
+      "jobs to be done",
+      "\\bjtbd\\b",
+      "результат[а-яё]* исследован"
+    ]
+  },
+  {
+    "id": "hypotheses",
+    "name": "Проверка гипотез",
+    "requires": [
+      "metrics",
+      "insights"
+    ],
+    "keywords": [
+      "гипотез",
+      "[aа]/[bб]"
+    ]
+  },
+  {
+    "id": "defense",
+    "name": "Защита решений",
+    "requires": [
+      "metrics"
+    ],
+    "keywords": [
+      "презентовать",
+      "презентаци",
+      "аргументир",
+      "защища[а-яё]*",
+      "отстаива"
+    ]
+  },
+  {
+    "id": "motion",
+    "name": "Анимация",
+    "requires": [
+      "visual"
+    ],
+    "keywords": [
+      "анимаци",
+      "motion",
+      "моушн",
+      "микровзаимодейств"
+    ]
+  }
+]
